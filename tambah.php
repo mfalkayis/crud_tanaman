@@ -1,13 +1,15 @@
 <?php
 include 'config.php';
 
+$error = '';
+$inputs = ['nama_tanaman' => '', 'jenis' => '', 'harga' => '', 'stok' => ''];
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     // --- PERUBAHAN VARIABEL DAN KOLOM ---
-    $nama = $_POST['nama_tanaman'];
-    $jenis = $_POST['jenis']; // Diambil dari form 'jenis'
-    $harga = $_POST['harga'];
-    $stok = $_POST['stok'];
+    $inputs['nama_tanaman'] = $_POST['nama_tanaman'];
+    $inputs['jenis'] = $_POST['jenis']; // Diambil dari form 'jenis'
+    $inputs['harga'] = $_POST['harga'];
+    $inputs['stok'] = $_POST['stok'];
 
     if (empty($inputs['nama_tanaman']) || empty($inputs['jenis']) || empty($inputs['harga']) || empty($inputs['stok'])) {
         $error = "Semua field wajib diisi!";
