@@ -1,11 +1,7 @@
 <?php
-// 1. Sertakan file koneksi
 include 'config.php';
 
-// 2. Buat kueri SQL untuk mengambil semua data
 $sql = "SELECT * FROM tanaman ORDER BY id DESC";
-
-// 3. Eksekusi kueri
 $stmt = $pdo->query($sql);
 ?>
 
@@ -15,7 +11,6 @@ $stmt = $pdo->query($sql);
     <meta charset="UTF-8">
     <title>Koleksi Tanaman Hias</title>
     <style>
-        /* (CSS opsional agar rapi) */
         body { font-family: sans-serif; margin: 2em; background-color: #f9f9f9; }
         table { border-collapse: collapse; width: 100%; box-shadow: 0 2px 3px rgba(0,0,0,0.1); }
         th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
@@ -45,16 +40,16 @@ $stmt = $pdo->query($sql);
         </thead>
         <tbody>
             <?php
-            // 4. Looping untuk menampilkan data
             while ($row = $stmt->fetch()) {
                 echo "<tr>";
                 echo "<td>" . htmlspecialchars($row['id']) . "</td>";
                 echo "<td>" . htmlspecialchars($row['nama_tanaman']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['jenis_tanaman']) . "</td>";
-                echo "<td>" . number_format($row['harga']) . "</td>";
+                // --- PERUBAHAN DI SINI ---
+                echo "<td>" . htmlspecialchars($row['jenis']) . "</td>";
+                // Tipe data DECIMAL akan diformat dengan 2 angka di belakang koma
+                echo "<td>" . number_format($row['harga'], 2, ',', '.') . "</td>";
                 echo "<td>" . htmlspecialchars($row['stok']) . "</td>";
                 echo "<td class='action-links'>";
-                // 5. Link ke edit.php dan hapus.php
                 echo "<a href='edit.php?id=" . $row['id'] . "'>Edit</a>";
                 echo "<a href='hapus.php?id=" . $row['id'] . "' class='delete'
                          onclick='return confirm(\"Yakin ingin menghapus data ini?\");'>Hapus</a>";

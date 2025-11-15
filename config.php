@@ -1,9 +1,9 @@
 <?php
 // Konfigurasi database
 $host = 'localhost';
-$dbname = 'db_tanamanhias'; // Sesuaikan dengan nama database Anda
+$dbname = 'db_tanaman'; // <--- PERUBAHAN DI SINI
 $user = 'root';
-$pass = ''; // Kosongkan jika tidak ada password (default XAMPP)
+$pass = ''; 
 
 // Data Source Name (DSN)
 $dsn = "mysql:host=$host;dbname=$dbname;charset=UTF8";

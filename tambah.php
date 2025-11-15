@@ -1,35 +1,30 @@
 <?php
-// 1. Sertakan file config.php
 include 'config.php';
 
-// 2. Cek apakah form sudah disubmit (method POST)
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
-    // Ambil data dari form
+    // --- PERUBAHAN VARIABEL DAN KOLOM ---
     $nama = $_POST['nama_tanaman'];
-    $jenis = $_POST['jenis_tanaman'];
+    $jenis = $_POST['jenis']; // Diambil dari form 'jenis'
     $harga = $_POST['harga'];
     $stok = $_POST['stok'];
 
     try {
-        // 3. Buat kueri INSERT (Prepared Statement)
-        $sql = "INSERT INTO tanaman (nama_tanaman, jenis_tanaman, harga, stok) 
+        // Kueri SQL menggunakan kolom 'jenis'
+        $sql = "INSERT INTO tanaman (nama_tanaman, jenis, harga, stok) 
                 VALUES (?, ?, ?, ?)";
         
         $stmt = $pdo->prepare($sql);
+        // Urutan variabel disesuaikan
         $stmt->execute([$nama, $jenis, $harga, $stok]);
         
-        // 4. Redirect kembali ke halaman index.php setelah berhasil
         header("Location: index.php");
         exit();
         
     } catch(PDOException $e) {
-        // Jika terjadi error
         echo "Error: " . $e->getMessage();
     }
 }
-// 5. Jika bukan method POST (artinya pengguna baru membuka halaman),
-//    tampilkan formulir HTML di bawah ini.
 ?>
 
 <!DOCTYPE html>
@@ -38,7 +33,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <title>Tambah Tanaman</title>
     <style>
-        /* (CSS Sederhana untuk form) */
         body { font-family: sans-serif; margin: 2em; }
         form { max-width: 400px; border: 1px solid #ddd; padding: 20px; border-radius: 5px; }
         p { margin-bottom: 15px; }
@@ -56,12 +50,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <input type="text" name="nama_tanaman" required>
         </p>
         <p>
-            <label>Jenis Tanaman:</label>
-            <input type="text" name="jenis_tanaman">
+            <label>Jenis:</label>
+            <input type="text" name="jenis" required>
         </p>
         <p>
             <label>Harga (Rp):</label>
-            <input type="number" name="harga" required>
+            <input type="number" name="harga" step="0.01" required>
         </p>
         <p>
             <label>Stok:</label>
