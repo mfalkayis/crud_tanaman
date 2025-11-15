@@ -91,18 +91,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Data Tanaman</title>
-    <style>
-        body { font-family: sans-serif; margin: 2em; background-color: #f9f9f9; }
-        .form-container { max-width: 400px; margin: auto; background: white; border: 1px solid #ddd; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        h2 { text-align: center; }
-        p { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"], input[type="number"] { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
-        button { background-color: #337ab7; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; }
-        .error-msg { color: red; background: #ffebee; border: 1px solid #d9534f; padding: 10px; border-radius: 4px; margin-bottom: 15px; }
-        .back-link { display: block; text-align: center; margin-top: 20px; }
-    </style>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="form-container">

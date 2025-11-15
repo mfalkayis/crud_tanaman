@@ -27,27 +27,9 @@ if (!empty($keyword)) {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Koleksi Tanaman Hias</title>
-    <style>
-        body { font-family: sans-serif; margin: 2em; background-color: #f9f9f9; }
-        h1 { color: #333; }
-        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
-        th { background-color: #4CAF50; color: white; }
-        tr:nth-child(even) { background-color: #f2f2f2; }
-        .action-links a { margin-right: 10px; text-decoration: none; color: #337ab7; }
-        .action-links a.delete { color: #d9534f; }
-        
-        /* Navigasi atas */
-        .nav-bar { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-        .add-link { display: inline-block; padding: 10px 15px; background-color: #5cb85c; color: white; text-decoration: none; border-radius: 4px; }
-        
-        /* Form Pencarian */
-        .search-form { display: flex; }
-        .search-form input[type="text"] { padding: 10px; border: 1px solid #ddd; border-radius: 4px 0 0 4px; }
-        .search-form button { padding: 10px 15px; border: none; background-color: #337ab7; color: white; border-radius: 0 4px 4px 0; cursor: pointer; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="container">
