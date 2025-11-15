@@ -9,14 +9,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $harga = $_POST['harga'];
     $stok = $_POST['stok'];
 
-    try {
+    if (empty($inputs['nama_tanaman']) || empty($inputs['jenis']) || empty($inputs['harga']) || empty($inputs['stok'])) {
+        $error = "Semua field wajib diisi!";
+    }
+
+    else {
+        try {
         // Kueri SQL menggunakan kolom 'jenis'
         $sql = "INSERT INTO tanaman (nama_tanaman, jenis, harga, stok) 
                 VALUES (?, ?, ?, ?)";
         
         $stmt = $pdo->prepare($sql);
         // Urutan variabel disesuaikan
-        $stmt->execute([$nama, $jenis, $harga, $stok]);
+        $stmt->execute([
+            $inputs['nama_tanaman'], 
+            $inputs['jenis'], 
+            $inputs['harga'], 
+            $inputs['stok']
+        ]);
         
         header("Location: index.php");
         exit();
@@ -24,6 +34,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } catch(PDOException $e) {
         echo "Error: " . $e->getMessage();
     }
+    }
+    
 }
 ?>
 
