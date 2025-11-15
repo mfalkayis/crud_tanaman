@@ -1,0 +1,275 @@
+/* ==================
+   GAYA UMUM (Global)
+   ================== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 2em;
+    color: #333;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 1em;
+}
+
+h2 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+/* ==================
+   HALAMAN INDEX (Tabel)
+   ================== */
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: #ffffff;
+    padding: 2em;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.nav-bar {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.add-link {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.add-link:hover {
+    background-color: #218838;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.search-form {
+    display: flex;
+}
+.search-form input[type="text"] {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px 0 0 5px;
+    border-right: none;
+    outline: none;
+    transition: border-color 0.2s ease;
+    font-size: 14px;
+}
+.search-form input[type="text"]:focus {
+    border-color: #28a745;
+    z-index: 1;
+    position: relative;
+}
+.search-form button {
+    padding: 10px 18px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-size: 14px;
+}
+.search-form button:hover {
+    background-color: #0069d9;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    border: 1px solid #e0e0e0;
+    padding: 12px 15px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+thead th {
+    background-color: #4CAF50;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+td {
+    font-size: 14px;
+}
+
+.action-links a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+    margin-right: 5px;
+    border: 1px solid transparent;
+}
+.action-links a:not(.delete) {
+    color: #007bff;
+    background-color: #e7f3ff;
+    border-color: #b3d7ff;
+}
+.action-links a:not(.delete):hover {
+    background-color: #007bff;
+    color: #fff;
+}
+.action-links a.delete {
+    color: #dc3545;
+    background-color: #fdf2f2;
+    border-color: #f5c6cb;
+}
+.action-links a.delete:hover {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.no-data {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+
+/* ==================
+   HALAMAN FORM (Tambah/Edit)
+   ================== */
+.form-container {
+    max-width: 450px;
+    margin: auto;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    padding: 2em;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-container p {
+    margin-bottom: 15px;
+}
+.form-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+.form-container input[type="text"],
+.form-container input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box; /* Ini penting! */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+.form-container input[type="text"]:focus,
+.form-container input[type="number"]:focus {
+    border-color: #4CAF50;
+    outline: none;
+    box-shadow: 0 0 5px rgba(76,175,80,0.3);
+}
+
+
+.form-container button {
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-container button[type="submit"] {
+     background-color: #28a745; /* Tombol Simpan */
+}
+.form-container button[type="submit"]:hover {
+    background-color: #218838;
+}
+/* Untuk tombol 'Update' di edit.php */
+.form-container form[action="edit.php"] button {
+    background-color: #007bff; /* Tombol Update */
+}
+.form-container form[action="edit.php"] button:hover {
+    background-color: #0069d9;
+}
+
+
+.error-msg {
+    color: #dc3545;
+    background: #fdf2f2;
+    border: 1px solid #f5c6cb;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ==================
+   RESPONSIVE
+   ================== */
+@media (max-width: 768px) {
+    body {
+        margin: 0;
+        padding: 1em;
+    }
+    .container, .form-container {
+        padding: 1.5em;
+    }
+    .nav-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-form {
+        width: 100%;
+    }
+    .search-form input[type="text"] {
+        flex-grow: 1;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+}
